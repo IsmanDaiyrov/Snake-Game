@@ -1,0 +1,119 @@
+:root {
+  --bg: #f7f7f7;
+  --panel: #ffffff;
+  --text: #222222;
+  --muted: #555555;
+  --grid: #e5e5e5;
+  --snake: #2c7a3f;
+  --food: #d43f3a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.board-wrap {
+  margin-top: 12px;
+  border: 1px solid #d7d7d7;
+  background: var(--panel);
+  padding: 8px;
+}
+
+.board {
+  width: min(92vw, 460px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  grid-template-rows: repeat(20, 1fr);
+}
+
+.cell {
+  border: 1px solid var(--grid);
+}
+
+.cell.snake {
+  background: var(--snake);
+}
+
+.cell.food {
+  background: var(--food);
+}
+
+.controls {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  appearance: none;
+  border: 1px solid #c9c9c9;
+  background: #fff;
+  color: #222;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.dpad {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  width: fit-content;
+}
+
+.dpad-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.hint {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .dpad {
+    display: none;
+  }
+}

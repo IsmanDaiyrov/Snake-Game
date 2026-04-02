@@ -1,0 +1,37 @@
+SNAKE APP - ONE-PAGE SUMMARY
+
+WHAT IT IS
+A lightweight browser-based Snake game built with vanilla JavaScript, HTML, and CSS.
+It runs entirely on the client and updates game state on a fixed tick interval.
+
+WHO IT'S FOR
+Primary user/persona: Not found in repo.
+Inferred from UI/controls: casual players and learners who want a simple Snake game playable in a browser on desktop (keyboard) or mobile-like touch controls (on-screen D-pad).
+
+WHAT IT DOES (KEY FEATURES)
+- Renders a 20x20 grid board and draws snake + food cells.
+- Supports keyboard controls (Arrow keys or WASD).
+- Supports on-screen D-pad controls for smaller screens.
+- Runs game loop at ~130ms ticks with directional input queueing.
+- Prevents immediate 180-degree direction reversal.
+- Tracks and displays score in real time.
+- Supports pause/resume and restart, with game-over detection on wall/self collision.
+
+HOW IT WORKS (ARCHITECTURE OVERVIEW)
+Components
+- UI layer: index.html + styles.css (board container, score/status, buttons, D-pad, responsive layout).
+- Game logic module: src/snakeLogic.js (state model, movement rules, food placement, collisions, pause).
+- Runtime/controller: src/main.js (DOM bindings, input handling, render loop, interval tick).
+- Tests: tests/snakeLogic.test.js (Node test suite for movement, growth, collisions, food placement).
+Services
+- Backend/API/database/auth: Not found in repo.
+Data flow
+- User input -> queueDirection/togglePause in logic module.
+- setInterval tick -> step(state) -> new state.
+- render() maps state to DOM classes/text (snake, food, score, status).
+
+HOW TO RUN (MINIMAL GETTING STARTED)
+1. In project root, run: npm start
+2. Open: http://localhost:5173
+3. Controls: Arrow keys/WASD to move, Space to pause, Restart button to reset.
+4. Optional verification: npm test
